@@ -1,0 +1,348 @@
+Software Development Life Cycle (SDLC) Management Policy
+
+Version: 1.1Effective Date: [Insert Date]Approved By: [CIO / CISO / Security Governance Board]Classification: Internal Use Only
+
+1. Purpose
+
+This policy establishes a secure, standardized, and auditable Software Development Life Cycle (SDLC) aligned with the NIST Secure Software Development Framework (SSDF) and OWASP Application Security Verification Standard (ASVS). It ensures that all software developed, maintained, or acquired meets the organization’s security, compliance, and operational requirements, especially within the context of critical infrastructure in the energy sector.
+
+2. Scope
+
+This policy applies to:
+
+All software developed in-house or externally procured.
+
+All teams involved in software development, deployment, maintenance, and acquisition.
+
+All applications affecting IT and Operational Technology (OT) systems.
+
+3. Policy Statements
+
+3.1 SDLC Phases and Secure Practices (Aligned to NIST SSDF)
+
+Each SDLC phase must incorporate controls and security activities aligned to NIST SSDF practices:
+
+SDLC Phase
+
+Required Security Activities
+
+Planning
+
+Identify threats and compliance requirements early (SSDF PW.1, OWASP ASVS L1–L3)
+
+Design
+
+Conduct threat modeling, architecture risk analysis (SSDF PW.4, ASVS 1, 2)
+
+Development
+
+Enforce secure coding standards, secret management, code linting (SSDF PW.6, ASVS 5, 7)
+
+Testing
+
+Integrate SAST, DAST, IAST, and security-focused unit tests (SSDF RV.1, ASVS 13)
+
+Deployment
+
+Ensure secure CI/CD pipelines with approvals (SSDF RV.3, ASVS 14.5)
+
+Maintenance
+
+Conduct regular patching, SCA scans, and post-release reviews (SSDF RV.4, ASVS 10)
+
+3.2 OWASP ASVS Integration
+
+Applications must comply with OWASP ASVS levels:
+
+Level 1: For low-risk internal apps.
+
+Level 2: For apps with regulated data (e.g., PII, billing).
+
+Level 3: For critical infrastructure, SCADA, or OT-integrated apps.
+
+Verification areas include:
+
+Authentication and Access Control
+
+Input Validation and Encoding
+
+Cryptographic and Data Protection
+
+Error Handling and Logging
+
+API and Service Security
+
+3.3 Governance and Compliance Requirements
+
+All SDLC activities must generate auditable security artifacts.
+
+Compliance checks mapped to NIST 800-53, NERC CIP, ISA/IEC 62443.
+
+Maintain SBOM and enforce software supply chain integrity (SSDF PS.3).
+
+3.4 Secure Tooling and Automation
+
+Function
+
+Recommended Tools
+
+Source Control
+
+GitHub Enterprise / GitLab / Azure Repos
+
+Static Code Scanning
+
+CodeQL, SonarQube, Checkmarx SAST
+
+Dependency Scanning
+
+Snyk, OWASP Dependency-Check, GitHub Dependabot, Nexus IQ
+
+Runtime Testing (DAST)
+
+OWASP ZAP, Burp Suite Pro, Netsparker
+
+Infrastructure as Code
+
+KICS, Checkov, Terrascan, tfsec
+
+CI/CD Security Gates
+
+GitHub Actions + OPA Conftest, GitLab CI Security Jobs
+
+Secrets Management
+
+HashiCorp Vault, Azure Key Vault, AWS Secrets Manager
+
+Threat Modeling
+
+IriusRisk, OWASP Threat Dragon, Microsoft TMT
+
+Logging & Monitoring
+
+ELK Stack, Azure Monitor, Prometheus + Grafana
+
+Developer Training
+
+Secure Code Warrior, OWASP Juice Shop
+
+4. Mapping Matrix: NIST SSDF to OWASP ASVS
+
+SSDF Practice
+
+Description
+
+OWASP ASVS Controls
+
+PO.1
+
+Define security roles and responsibilities
+
+ASVS 1.1, 1.14
+
+PO.2
+
+Secure coding/AppSec training
+
+ASVS 1.13
+
+PO.3
+
+Set software security criteria
+
+ASVS 1.8, 1.12
+
+PW.1
+
+Document security requirements
+
+ASVS 1.5
+
+PW.3
+
+Secure design practices
+
+ASVS 1, 2, 4
+
+PW.4
+
+Threat modeling
+
+ASVS 1.2, 1.3
+
+PW.6
+
+Secure coding practices
+
+ASVS 5, 7, 9
+
+PW.8
+
+Use trusted components
+
+ASVS 9.3, 14.4
+
+RV.1
+
+Static analysis and review
+
+ASVS 1.15, 5.4, 13.1
+
+RV.2
+
+Vulnerability testing (DAST, fuzzing)
+
+ASVS 13, 14, 12
+
+RV.3
+
+CI/CD integrity validation
+
+ASVS 1.7, 14.5
+
+RV.4
+
+Patch and remediation process
+
+ASVS 10, 11
+
+PS.1
+
+Identify and protect sensitive data
+
+ASVS 9.1, 9.4, 12.2
+
+PS.3
+
+Maintain provenance (SBOM, etc.)
+
+ASVS 9.3, 14.3
+
+5. Roles and Responsibilities
+
+Role
+
+Responsibility
+
+Developers
+
+Follow secure coding standards, remediate ASVS findings
+
+AppSec Engineers
+
+Threat modeling, review code, maintain ASVS/SSDF compliance
+
+Product Managers
+
+Prioritize security stories and threat mitigations
+
+QA Engineers
+
+Test for security defects and validation of controls
+
+DevOps Engineers
+
+Enforce secure CI/CD and infrastructure deployment pipelines
+
+CISO / GRC
+
+Own policy enforcement, compliance alignment, audit and reporting
+
+6. Exceptions
+
+Any exceptions to this policy must be documented, risk-assessed, and approved by the Security Governance Board. Compensating controls must be defined.
+
+7. Enforcement
+
+Violations of this policy may result in disciplinary action, including revocation of access, reassignment, or legal consequences in accordance with HR and compliance policies.
+
+8. Review and Maintenance
+
+This policy must be reviewed bi-annually or after any major changes in regulatory, operational, or software development practices.
+-----------------------------------------------------
+
+1. Purpose
+
+This policy establishes a secure, standardized, and auditable Software Development Life Cycle (SDLC) aligned with the NIST Secure Software Development Framework (SSDF) and OWASP Application Security Verification Standard (ASVS). It ensures that all software developed, maintained, or acquired meets the organization’s security, compliance, and operational requirements, especially within the context of critical infrastructure in the energy sector.
+2. Scope
+
+This policy applies to:
+
+    All software developed in-house or externally procured.
+
+    All teams involved in software development, deployment, maintenance, and acquisition.
+
+    All applications affecting IT and Operational Technology (OT) systems.
+
+3. Policy Statements
+3.1 SDLC Phases and Secure Practices (Aligned to NIST SSDF)
+
+Each SDLC phase must incorporate controls and security activities aligned to NIST SSDF practices:
+SDLC Phase	Required Security Activities
+Planning	- Identify threats and compliance requirements early (NIST SSDF PW.1, OWASP ASVS L1–L3)
+Design	- Conduct threat modeling, architecture risk analysis (SSDF PW.4, ASVS 1, 2)
+Development	- Enforce secure coding practices (SSDF PW.6), no hardcoded secrets, linters for ASVS checks
+Testing	- Integrate SAST, DAST, IAST, and manual code reviews (SSDF RV.1, ASVS 8, 13, 14)
+Deployment	- CI/CD pipeline must enforce approvals and integrity checks (SSDF RV.3)
+Maintenance	- Vulnerability scanning, patching, and post-release risk reviews (SSDF RV.4, ASVS 10)
+3.2 OWASP ASVS Integration
+
+Applications must be developed in alignment with OWASP ASVS Levels based on criticality:
+
+    ASVS Level 1: For all internal or low-risk applications.
+
+    ASVS Level 2: Required for applications handling regulated data (e.g., PII, customer billing).
+
+    ASVS Level 3: Required for systems supporting OT, SCADA interfaces, or critical infrastructure.
+
+Each project must meet all verification controls applicable to its ASVS level across:
+
+    Authentication (ASVS 2)
+
+    Access Control (ASVS 4)
+
+    Input Validation (ASVS 5)
+
+    Cryptography (ASVS 6)
+
+    Logging (ASVS 12)
+
+    API Security (ASVS 14)
+
+3.3 Governance and Compliance Requirements
+
+    All SDLC activities must produce auditable artifacts.
+
+    Compliance checks must be mapped to NIST 800-53, NERC CIP, and ISA/IEC 62443 where applicable.
+
+    Secure software supply chain practices, including SBOM (Software Bill of Materials), must be maintained (SSDF PS.3).
+
+3.4 Secure Tooling and Automation
+
+    All code repositories must be integrated with approved security tools:
+
+        SAST: Static analysis during PR
+
+        DAST/IAST: Runtime analysis in test environments
+
+        SCA: Software composition analysis for OSS dependencies
+
+        IaC Scanning: For Terraform, ARM/Bicep, Helm
+
+    Pipelines must implement gates aligned with SSDF RV.3 to prevent insecure code promotion.
+
+3.5 Roles and Responsibilities
+Role	Responsibilities
+Developers	Follow secure coding practices; remediate vulnerabilities based on ASVS and SSDF requirements.
+AppSec Team	Define, validate, and audit against ASVS controls and SSDF activities.
+Product Owners	Ensure backlog stories include security requirements and threat mitigations.
+CISO/GRC	Enforce policy governance, track compliance, and report posture to senior leadership.
+4. Exceptions
+
+Any exceptions must be risk-assessed, documented, and approved by the Security Governance Board. Compensating controls must be in place.
+5. Enforcement
+
+Violations of this policy may result in access restrictions, formal disciplinary action, or legal escalation in line with organizational policies.
+6. Review & Maintenance
+
+This policy must be reviewed bi-annually or upon significant changes in technology, regulatory frameworks, or threat landscape.
