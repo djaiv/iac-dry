@@ -1,0 +1,77 @@
+Software Development Life Cycle (SDLC) Management Policy
+
+Version: 1.0
+Effective Date: 
+Approved By: 
+Classification: Internal Use Only
+1. Purpose
+
+This policy defines the requirements and controls for managing the Software Development Life Cycle (SDLC) to ensure secure, resilient, and compliant development of software systems that support the organization's critical operations in the energy sector.
+2. Scope
+
+This policy applies to:
+
+    All software systems developed, maintained, or acquired by the organization.
+
+    All development teams (internal and third-party) involved in building, testing, or deploying applications across IT and OT (Operational Technology) environments.
+
+    DevOps, AppSec, QA, and Product Management stakeholders.
+
+3. Policy Statements
+3.1 SDLC Phases and Security Integration
+
+All software must follow a standardized SDLC process that includes the following phases:
+
+    Planning & Requirements Gathering: Define functional, non-functional, and security requirements. Include threat modeling and risk assessment for critical systems.
+
+    Design: Perform secure architecture reviews and document design decisions.
+
+    Development: Adhere to secure coding standards (e.g., OWASP, CERT). Use automated static code analysis tools (SAST).
+
+    Testing: Integrate dynamic application security testing (DAST), interactive testing (IAST), and security unit tests.
+
+    Release & Deployment: Use CI/CD pipelines with integrated security gates. Ensure sign-off from AppSec before deployment.
+
+    Maintenance: Implement a patch management plan. Monitor for vulnerabilities using tools like SCA (Software Composition Analysis).
+
+3.2 Roles and Responsibilities
+
+    Developers: Write secure code, fix identified vulnerabilities, and follow security best practices.
+
+    AppSec Team: Define security requirements, run security scans, and support threat modeling and secure design.
+
+    QA/Testers: Include security acceptance criteria and validate non-functional security requirements.
+
+    Product Owners: Ensure security is considered in backlog grooming and prioritization.
+
+    CISO/Security Team: Oversee SDLC compliance, run periodic audits, and report SDLC security posture.
+
+3.3 Secure by Design Principles
+
+    Applications must be designed with the principle of least privilege, defense-in-depth, and fail-secure defaults.
+
+    All APIs must be authenticated, authorized, and encrypted using industry-standard protocols (e.g., OAuth2, TLS 1.2+).
+
+3.4 Tooling and Automation Requirements
+
+    All code repositories must integrate with approved security scanning tools (SAST, SCA, DAST).
+
+    Use infrastructure as code (IaC) scanning in CI/CD pipelines.
+
+    Audit logs must be maintained for all build and deployment activities.
+
+3.5 Regulatory and Compliance Requirements
+
+    All software must align with sector-specific standards such as NERC CIP, NIST 800-53, and ISA/IEC 62443.
+
+    Personally Identifiable Information (PII), energy consumption data, and critical OT systems must follow strict security validation and segmentation.
+
+4. Exceptions
+
+All exceptions to this policy must be documented, risk-assessed, and approved by the Information Security Governance Council.
+5. Enforcement
+
+Violations of this policy may result in disciplinary actions including access revocation, reassignment, or legal action as appropriate.
+6. Review and Revision
+
+This policy shall be reviewed annually or upon significant changes in the regulatory environment or technology stack.
