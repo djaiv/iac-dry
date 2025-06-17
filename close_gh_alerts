@@ -1,0 +1,37 @@
+#!/bin/bash
+
+# GitHub Enterprise Server details
+GHES_HOST="github.company.com"  # Replace with your GHES domain
+REPO_OWNER="your-org"           # Replace with the repository owner
+REPO_NAME="your-repo"           # Replace with the repository name
+ALERT_NUMBER="123"              # Replace with the CodeQL alert number
+COMMENT="This is a false positive because..."  # Optional comment
+
+# Check if GitHub CLI is installed
+if ! command -v gh &> /dev/null; then
+    echo "GitHub CLI (gh) is not installed. Please install it first: https://cli.github.com/"
+    exit 1
+fi
+
+# Authenticate with GitHub Enterprise Server (if not already logged in)
+if ! gh auth status --hostname "$GHES_HOST" &> /dev/null; then
+    echo "Authenticating with GitHub Enterprise Server..."
+    gh auth login --hostname "$GHES_HOST"
+fi
+
+# Close the CodeQL alert as a false positive
+echo "Closing CodeQL alert #$ALERT_NUMBER as false positive..."
+gh api \
+  --method PATCH \
+  -H "Accept: application/vnd.github+json" \
+  "/repos/$REPO_OWNER/$REPO_NAME/code-scanning/alerts/$ALERT_NUMBER" \
+  -f state="dismissed" \
+  -f dismissed_reason="false positive" \
+  -f dismissed_comment="$COMMENT"
+
+# Verify the alert was closed
+if [ $? -eq 0 ]; then
+    echo "✅ Successfully closed CodeQL alert #$ALERT_NUMBER as false positive."
+else
+    echo "❌ Failed to close the alert. Check permissions or alert number."
+fi
