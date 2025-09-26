@@ -40,3 +40,54 @@ Where a CodeQL rule conceptually covers multiple sibling requirements, it has be
 
 > References: https://codeql.github.com/codeql-query-help/java/
 https://codeql.github.com/codeql-query-help/java-cwe/
+
+
+---
+##  Future Functionality — Automated ASVS v5.0.0 Verification (All Languages)
+
+To reach **full automation maturity**, we will expand our current setup with the following **future work items**:
+
+### 1. Standardization of ASVS Requirements
+
+* [ ] **Pin ASVS to v5.0.0** across all repos.
+* [ ] Store a frozen copy of the official requirements file (`standards/asvs/v5.0.0/requirements.csv`) in each repo for version control.
+* [ ] Reference only **`v5.0.0-<id>`** IDs in all artifacts and dashboards to avoid drift when 5.0.1+ releases.
+
+### 2. Unified CodeQL Execution
+
+* [ ] Run **CodeQL with at least `security-extended` suites** for **Java/Spring**, **C#**, and other languages.
+* [ ] Ensure each pipeline enforces **multi-language scanning** where applicable (e.g., monorepos).
+
+### 3. Rule Resolution & Drift Detection
+
+* [ ] Snapshot the **exact rules executed** each run using:
+
+  codeql resolve queries codeql/<language>-queries --format=json > .codeql/<language>-resolved-queries.json
+  
+* [ ] Commit these snapshots to detect **rule drift** between CodeQL pack updates.
+* [ ] Fail builds or open PRs automatically if snapshots diverge without AppSec review.
+
+### 4. CodeQl rule to ASVS Mapping (CWE → ASVS)
+
+* [ ] Maintain a **governance map** per language (e.g., `java/cwe-to-asvs-v5.0.0.yaml`).
+* [ ] Derive `rule_id → ASVS control` mappings automatically via CWE tags found in CodeQL rules.
+* [ ] Ensure mappings are **auditable** by linking CWE → ASVS → Rule IDs in reports.
+
+### 5. Artifact Generation per Build
+
+* [ ] Generate **compliance artifacts** on every CI run:
+
+  * `asvs-v5.0.0-report.md` → human-readable, with **chapter coverage %**.
+  * `asvs-v5.0.0-findings.csv` → spreadsheet-ready.
+  * `.codeql/<lang>-resolved-queries.json` → rule snapshot.
+  * `asvs/derived-map-<lang>-v5.0.0.json` → computed mappings.
+* [ ] Upload artifacts to GitHub Actions as retained build evidence.
+
+
+### 6. Governance & Audit Readiness
+
+* [ ] Enforce policy gates: block merges on critical ASVS-mapped findings.
+* [ ] Record all **exceptions** (false positives, compensating controls) with expiry and justification.
+* [ ] Automate **quarterly review** of mappings and ASVS pinning.
+
+---
